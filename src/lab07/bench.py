@@ -15,7 +15,6 @@ def read_numbers(path):
             a.append(i)
         return a
  
- 
 def bench_sorts(n):
     datastr = flatten(read_numbers(f"data/lab07/samples/numbers_{n}.csv"))
     data=[int(x) for x in datastr]
@@ -113,12 +112,12 @@ def count_x(t1,c1,t2,c2):
 
 n3sort=(bench_sorts(1000))
 n4sort=(bench_sorts(10000))
-#n5sort=(bench_sorts(100000))
+n5sort=(bench_sorts(100000))
 n4sort[0].insert(5,count_x(n3sort[0][3],n3sort[0][4],n4sort[0][3],n4sort[0][4]))
 n4sort[1].insert(5,count_x(n3sort[1][3],n3sort[1][4],n4sort[1][3],n4sort[1][4]))
 n4sort[2].insert(5,count_x(n3sort[2][3],n3sort[2][4],n4sort[2][3],n4sort[2][4]))
 n4sort[3].insert(5,count_x(n3sort[3][3],n3sort[3][4],n4sort[3][3],n4sort[3][4]))
-'''
+
 if n5sort[0][3]!=">60" and n5sort[0][4]!=">60":
     n5sort[0].insert(5,count_x(n4sort[0][3],n4sort[0][4],n5sort[0][3],n5sort[0][4]))
 if n5sort[1][3]!=">60" and n5sort[1][4]!=">60":
@@ -127,11 +126,11 @@ if n5sort[2][3]!=">60" and n5sort[2][4]!=">60":
     n5sort[2].insert(5,count_x(n4sort[2][3],n4sort[2][4],n5sort[2][3],n5sort[2][4]))
 if n5sort[3][3]!=">60" and n5sort[3][4]!=">60":
     n5sort[3].insert(5,count_x(n4sort[3][3],n4sort[3][4],n5sort[3][3],n5sort[3][4]))
-'''
-csv_list1=[["sorted"],n3sort[0],n4sort[0],\
-          ["bubble_sort"],n3sort[1],n4sort[1],\
-          ["selection_sort"],n3sort[2],n4sort[2],\
-          ["insertion_sort"],n3sort[3],n4sort[3]]
+
+csv_list1=[["sorted"],n3sort[0],n4sort[0],n5sort[0],\
+          ["bubble_sort"],n3sort[1],n4sort[1],n5sort[1],\
+          ["selection_sort"],n3sort[2],n4sort[2],n5sort[2],\
+          ["insertion_sort"],n3sort[3],n4sort[3],n5sort[3]]
 write_csv(csv_list1,"data/lab07/out/bench_sort.csv")
 
 n3search=(bench_search(1000))
