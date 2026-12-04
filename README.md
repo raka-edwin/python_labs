@@ -11,6 +11,16 @@
 ## Файл students_input.json
 ![Подтверждение работы кода задания 3](./images/lab08/students_input.png)
 
+## ★ Дополнительное задание 
+
+## update_student
+
+![Подтверждение работы кода задания 4](./images/lab08/update_student.png)
+
+## student_from_csv
+
+![Подтверждение работы кода задания 5](./images/lab08/student_from_csv.png)
+
 # Лабораторная работа 7
 
  ## Задание A (search)

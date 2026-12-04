@@ -1,7 +1,9 @@
 import json
 from src.lab08.models import student_to_dict,make_student,student_from_dict,validate_student
+from src.lab05.csv_to_json import csv_to_json
 from pathlib import Path
 from datetime import date
+import os
 
 def error_check(rec):
     if len(rec)!=4:
@@ -47,19 +49,46 @@ def students_from_json(path):
         except ValueError:
             raise ValueError(f"Ошибка в записи номер {i+1}, причину см. выше")
 
-def update_student(rec, fio: str | None = None,
+def update_student(original, fio: str | None = None,
                     birthdate: str | None = None,
                     group: str | None = None,
                     gpa: int | float | None = None):
+    rec=student_to_dict(original)
     validate_student(rec)
-    rec[fio]=fio
-    return fio,gpa,birthdate,group,rec
+    keys=list(dict.keys(rec))
+    if fio:
+        rec[keys[0]]=fio
+    if birthdate:
+        rec[keys[1]]=birthdate
+    if group:
+        rec[keys[2]]=group
+    if gpa:
+        rec[keys[3]]=gpa
+    validate_student(rec)
+    return rec
 
+def student_from_csv(path_csv):
+    csv_to_json(path_csv,"data/lab08/students_from_csv.json")
+    with open(Path("data/lab08/students_from_csv.json"),"r",encoding="utf-8") as f:
+        p=json.load(f)
+    for k in p:
+        keys=list(dict.keys(k))
+        old_data=list(dict.values(k))
+        k[keys[3]]=float(old_data[3])
+    os.remove("data/lab08/students_from_csv.json")
+    for x in p:
+        validate_student(x)
+    return p
+
+'''
 students_to_json([{'fio': 'Студент Номер Один', 'birthdate': '2007-06-07', 'group': 'БИВТ-26-6-5', 'gpa': 4.2},\
                   {'fio': 'Студент Номер Два', 'birthdate': '2007-12-16', 'group': 'БИВТ-26-6-5', 'gpa': 4.8},\
                   {'fio': 'Студент Номер Три', 'birthdate': '2007-10-22', 'group': 'БИВТ-26-6-5', 'gpa': 4.4}],\
                  "data/lab08/students_output.json")
 print("students_from_json")
 students_from_json("data/lab08/students_input.json")
-print(update_student({'fio': 'Студент Номер Один', 'birthdate': '2007-06-07', 'group': 'БИВТ-26-6-5', 'gpa': 4.2},fio="hgfgh hgggh hggg", gpa=3.1))
+print(update_student({'fio': 'Студент Номер Один', 'birthdate': '2007-06-07', 'group': 'БИВТ-26-6-5', 'gpa': 4.2},\
+                     fio="Иванов Иван Иванович", gpa=3.8))
+print(student_from_csv("data/lab08/student_csv.csv"))
+'''
 #     python -m src.lab08.serialize
