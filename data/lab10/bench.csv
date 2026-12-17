@@ -1,0 +1,6 @@
+pop
+pop,10000,list,0.005c,queue,0.001c,9.11x
+pop,100000,list,0.583c,queue,0.006c,95.22x
+insert
+insert,10000,list,0.025c,sll,0.004c,6.61x
+insert,100000,list,2.436c,sll,0.039c,62.77x
